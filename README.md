@@ -6,11 +6,12 @@
 
 <p align="center">
   I am a Software Developer from <a href="https://www.youtube.com/watch?v=1La4QzGeaaQ">Peru</a>.<br />
-  Creator of <a href="https://monitor-q.vercel.app/">MonitorQ</a>, a Logistics &amp; Transportation SaaS.
+  Creator of MonitorQ, a Logistics &amp; Transportation SaaS.
 </p>
 
 <p align="center">
-  <a href="mailto:cesarmiguelvillegasf@gmail.com">cesarmiguelvillegasf@gmail.com</a>
+  <a href="https://monitor-q.vercel.app/"><img src="./assets/button-monitorq.svg" alt="MonitorQ" height="36" /></a>
+  <a href="mailto:cesarmiguelvillegasf@gmail.com"><img src="./assets/button-contact.svg" alt="Email me" height="36" /></a>
 </p>
 
 <br />
