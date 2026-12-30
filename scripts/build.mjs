@@ -34,42 +34,158 @@ function random(seed) {
 }
 const STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
 
+// The figures that the particles of the cover form, in order. Each one gives BOLD points for the
+// big particles and FINE ones for the small, so that every particle has a place in all of them.
+const BOLD_DOTS = 280;
+const FINE_DOTS = 420;
+const CENTER = { x: 985, y: 198 };
+
+const inside = ([x, y], polygon) => {
+    let is = false;
+    polygon.forEach(([ax, ay], i) => {
+        const [bx, by] = polygon[(i + 1) % polygon.length];
+        if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) is = !is;
+    });
+    return is;
+};
+const circle = (x, y, r, from = 0, to = 2 * Math.PI, rx = r) =>
+    Array.from({ length: 49 }, (_, i) => {
+        const angle = from + ((to - from) * i) / 48;
+        return [x + Math.cos(angle) * rx, y + Math.sin(angle) * r];
+    });
+
+function figures(next) {
+    // Points at the same distance along lines, with a little noise across them.
+    const along = (lines, count, noise) => {
+        const pieces = lines.flatMap((line) => line.slice(1).map((end, i) => [line[i], end]));
+        const lengths = pieces.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]));
+        const step = lengths.reduce((sum, length) => sum + length, 0) / count;
+        const points = [];
+        let piece = 0;
+        let passed = 0;
+        for (let i = 0; i < count; i++) {
+            const at = (i + 0.5) * step;
+            while (at > passed + lengths[piece]) passed += lengths[piece++];
+            const [a, b] = pieces[piece];
+            const t = (at - passed) / lengths[piece];
+            const off = () => (next() - 0.5) * noise;
+            points.push([a[0] + (b[0] - a[0]) * t + off(), a[1] + (b[1] - a[1]) * t + off()]);
+        }
+        return points;
+    };
+    // Points that fill a shape, each one the farthest from the rest among a few candidates.
+    const fill = (box, contains, count) => {
+        const points = [];
+        while (points.length < count) {
+            let best;
+            let farthest = -1;
+            for (let tries = 0; tries < 14; ) {
+                const point = [box[0] + next() * (box[2] - box[0]), box[1] + next() * (box[3] - box[1])];
+                if (!contains(point)) continue;
+                tries++;
+                const near = Math.min(...points.map((p) => Math.hypot(p[0] - point[0], p[1] - point[1])), 1e9);
+                if (near > farthest) [best, farthest] = [point, near];
+            }
+            points.push(best);
+        }
+        return points;
+    };
+    const shuffle = (points) => {
+        for (let i = points.length - 1; i > 0; i--) {
+            const j = Math.floor(next() * (i + 1));
+            [points[i], points[j]] = [points[j], points[i]];
+        }
+        return points;
+    };
+    const split = (points) => {
+        shuffle(points);
+        return { bold: points.slice(0, BOLD_DOTS), fine: points.slice(BOLD_DOTS) };
+    };
+    const ALL = BOLD_DOTS + FINE_DOTS;
+
+    const i = [[837, 98], [879, 98], [879, 298], [837, 298]];
+    const a = [[913, 298], [1001, 98], [1045, 98], [1133, 298], [1088, 298], [1070, 255], [976, 255], [958, 298]];
+    const hole = [[1023, 138], [1056, 219], [990, 219]];
+    const letters = fill([837, 98, 1133, 298], (p) => inside(p, i) || (inside(p, a) && !inside(p, hole)), ALL);
+
+    const base = [[846, 268], [1124, 268], [1144, 294], [826, 294]];
+    const laptop = [
+        ...along([[[872, 254], [872, 100], [1098, 100], [1098, 254], [872, 254]]], 330, 5),
+        ...fill([826, 268, 1144, 294], (p) => inside(p, base), 230),
+        // A prompt and some code on the screen.
+        ...along([[[900, 130], [920, 146], [900, 162]]], 40, 3),
+        ...along([[[938, 146], [1010, 146]], [[900, 186], [1050, 186]], [[900, 216], [980, 216]]], 100, 3),
+    ];
+
+    const columns = [[850, [118, 198, 278]], [985, [88, 161, 235, 308]], [1120, [158, 238]]];
+    const nodes = columns.flatMap(([x, ys]) => ys.map((y) => [x, y]));
+    const links = columns.slice(1).flatMap(([x, ys], c) =>
+        columns[c][1].flatMap((from) => ys.map((y) => [[columns[c][0], from], [x, y]])),
+    );
+    // The big particles make the nodes, and the small ones the links.
+    const network = {
+        bold: shuffle(nodes.flatMap(([x, y], k) =>
+            fill([x - 16, y - 16, x + 16, y + 16], (p) => Math.hypot(p[0] - x, p[1] - y) < 16, k < 1 ? 32 : 31),
+        )),
+        fine: shuffle(along(links, FINE_DOTS, 1.5)),
+    };
+
+    const { x, y } = CENTER;
+    const R = 118;
+    const world = along(
+        [circle(x, y, R), [[x - R, y], [x + R, y]], circle(x, y, R, 0, 2 * Math.PI, R * 0.45)],
+        ALL,
+        5,
+    );
+    return [split(letters), split(laptop), network, split(world)];
+}
+
 function banner() {
     const W = 1200;
     const H = 396;
     const next = random(12);
-    const bell = () => (next() + next() + next()) / 1.5 - 1;
 
-    // Each layer drifts as one piece: the near ones are bigger, brighter and travel further.
-    const LAYERS = 10;
-    const layers = Array.from({ length: LAYERS }, () => []);
-    const twinkles = [];
-    for (let i = 0; i < 900; i++) {
-        const dust = i % 5 === 0;
-        // A band that rises to the right and opens up; the dust fills the rest of that side.
-        const t = Math.pow(next(), 0.62);
-        const x = dust ? 640 + next() * 600 : 700 + t * 540;
-        const middle = 285 - t * 175 + Math.sin(t * 6) * 34;
-        const y = dust ? next() * H : middle + bell() * (40 + t * 135);
-        const depth = Math.floor(next() * LAYERS);
-        const near = depth / (LAYERS - 1);
-        const r = 0.5 + near * 1.3 + Math.pow(next(), 6) * 2;
-        // Fades out towards the name, which stays clean.
-        const edge = Math.min(1, Math.max(0, (x - 660) / 260));
-        const opacity = (0.25 + near * 0.55 + next() * 0.2) * edge * (dust ? 0.5 : 1);
-        if (opacity < 0.04) continue;
-        const dot = `cx="${n(x)}" cy="${n(y)}" r="${n(r)}"`;
-        if (!dust && i % 9 === 0) {
-            twinkles.push(`<circle ${dot} style="animation-delay:-${n(next() * 6)}s"/>`);
-        } else {
-            layers[depth].push(`<circle ${dot} opacity="${opacity.toFixed(2)}"/>`);
-        }
+    // Loose dust that drifts behind the figures. It fades out towards the name, which stays clean.
+    const dust = Array.from({ length: 5 }, () => []);
+    for (let i = 0; i < 170; i++) {
+        const x = 690 + next() * 540;
+        const opacity = (0.12 + next() * 0.4) * Math.min(1, (x - 660) / 200);
+        dust[i % 5].push(
+            `<circle cx="${n(x)}" cy="${n(next() * H)}" r="${n(0.5 + next() * 1.1)}" opacity="${opacity.toFixed(2)}"/>`,
+        );
     }
-    const drift = layers.map((dots, i) => {
+    const drift = dust.map((dots, i) => {
         const angle = next() * Math.PI * 2;
-        const reach = 7 + i * 2;
-        const move = `--x:${n(Math.cos(angle) * reach)}px;--y:${n(Math.sin(angle) * reach)}px`;
+        const move = `--x:${n(Math.cos(angle) * (10 + i * 3))}px;--y:${n(Math.sin(angle) * (10 + i * 3))}px`;
         return `<g class="d" style="${move};animation-duration:${9 + ((i * 7) % 11)}s">${dots.join("")}</g>`;
+    });
+
+    // A particle travels between places that are about as far to the right, not at random, so
+    // that a figure turns into the next one instead of exploding.
+    const shapes = figures(next);
+    const particles = ["bold", "fine"].flatMap((size) => {
+        const lists = shapes.map((shape) =>
+            shape[size]
+                .map((point) => ({ point, order: point[0] + (next() - 0.5) * 90 }))
+                .sort((a, b) => a.order - b.order)
+                .map(({ point }) => point),
+        );
+        return lists[0].map((_, i) => {
+            const places = lists.map((list) => list[i]);
+            const angle = next() * Math.PI * 2;
+            const far = 15 + next() * 55;
+            // Where each trip bends: halfway, but out of the straight line.
+            const bends = places.map((from, f) => {
+                const to = places[(f + 1) % places.length];
+                return [(from[0] + to[0]) / 2 + Math.cos(angle) * far, (from[1] + to[1]) / 2 + Math.sin(angle) * far];
+            });
+            const stops = [...places, ...bends]
+                .map(([x, y], k) => `--${"abcdefgh"[k]}:${n(x)}px,${n(y)}px`)
+                .join(";");
+            const r = size === "bold" ? 1.9 + next() * 0.9 : 1.1 + next() * 0.7;
+            const late = `animation-delay:-${(next() * 0.8).toFixed(2)}s`;
+            return `<circle r="${n(r)}" opacity="${n(0.6 + next() * 0.4)}" style="${stops};${late}"/>`;
+        });
     });
 
     save("banner", `
@@ -77,12 +193,20 @@ function banner() {
   <title id="t">Cesar Villegas, Software Developer</title>
   <style>
     .d{animation:d 12s ease-in-out infinite alternate}
-    .k circle{animation:k 6s ease-in-out infinite}
     .n{animation:n 1.1s cubic-bezier(.16,1,.3,1) backwards}
     .s{animation-delay:.18s}
+    .f{animation:f 1.2s backwards}
+    /* Every particle rests in each figure (a to d) and goes to the next through a bend (e to h). */
+    .m circle{transform:translate(var(--a));animation:m 18s infinite}
+    @keyframes m{
+        0%{transform:translate(var(--a))}16%{transform:translate(var(--a));animation-timing-function:cubic-bezier(.55,0,.9,.6)}20.5%{transform:translate(var(--e));animation-timing-function:cubic-bezier(.1,.4,.3,1)}
+        25%{transform:translate(var(--b))}41%{transform:translate(var(--b));animation-timing-function:cubic-bezier(.55,0,.9,.6)}45.5%{transform:translate(var(--f));animation-timing-function:cubic-bezier(.1,.4,.3,1)}
+        50%{transform:translate(var(--c))}66%{transform:translate(var(--c));animation-timing-function:cubic-bezier(.55,0,.9,.6)}70.5%{transform:translate(var(--g));animation-timing-function:cubic-bezier(.1,.4,.3,1)}
+        75%{transform:translate(var(--d))}91%{transform:translate(var(--d));animation-timing-function:cubic-bezier(.55,0,.9,.6)}95.5%{transform:translate(var(--h));animation-timing-function:cubic-bezier(.1,.4,.3,1)}
+        100%{transform:translate(var(--a))}}
     @keyframes d{from{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}to{transform:translate(var(--x),var(--y))}}
-    @keyframes k{0%,100%{opacity:.25}50%{opacity:1}}
     @keyframes n{from{opacity:0;transform:translateY(14px)}}
+    @keyframes f{from{opacity:0}}
     ${STILL}
   </style>
   <defs>
@@ -90,9 +214,9 @@ function banner() {
     <radialGradient id="g"><stop stop-color="#2A2F33"/><stop offset="1" stop-color="#2A2F33" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#b)"/>
-  <ellipse cx="1040" cy="190" rx="420" ry="300" fill="url(#g)"/>
+  <ellipse cx="${CENTER.x}" cy="${CENTER.y}" rx="380" ry="300" fill="url(#g)"/>
   <g fill="${WHITE}">${drift.join("\n")}
-  <g class="k">${twinkles.join("")}</g></g>
+  <g class="f"><g class="m">${particles.join("\n")}</g></g></g>
   <path class="n" fill="${WHITE}" d="${outline(BOLD, "CESAR VILLEGAS", 72, 212, 84, -0.01)}"/>
   <path class="n s" fill="${GRAY}" d="${outline(REGULAR, "SOFTWARE DEVELOPER", 76, 264, 34)}"/>
 </svg>`);
