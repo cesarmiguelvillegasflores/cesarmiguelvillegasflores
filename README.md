@@ -6,7 +6,6 @@
 
 <p align="center">
   I am a Software Developer from <a href="https://www.youtube.com/watch?v=1La4QzGeaaQ">Peru</a>.<br />
-  Founder of qode, a software development agency.<br />
   Creator of <a href="https://monitor-q.vercel.app/">MonitorQ</a>, a Logistics &amp; Transportation SaaS.
 </p>
 
@@ -14,6 +13,24 @@
   <a href="mailto:cesarmiguelvillegasf@gmail.com">cesarmiguelvillegasf@gmail.com</a>
 </p>
 
+<br />
+
+<img src="./assets/null.svg" alt="null, the pet of qode" width="24%" align="left" />
+
+<h3>Founder of qode</h3>
+
+<p>A software development agency.<br />We build websites, apps and automations for people and companies.</p>
+
+<!-- The page of qode is not public yet: put its address in the first link. -->
+<p>
+  <a href="#"><img src="./assets/button-website.svg" alt="Website" height="36" /></a>
+  <a href="https://github.com/qode-tech"><img src="./assets/button-github.svg" alt="GitHub" height="36" /></a>
+  <a href="https://www.youtube.com/@qode-12"><img src="./assets/button-youtube.svg" alt="YouTube" height="36" /></a>
+  <a href="https://www.instagram.com/qode.tech/"><img src="./assets/button-instagram.svg" alt="Instagram" height="36" /></a>
+  <a href="mailto:qode.software.tech@gmail.com"><img src="./assets/button-email.svg" alt="Email" height="36" /></a>
+</p>
+
+<br clear="left" />
 <br />
 
 <p align="center">
