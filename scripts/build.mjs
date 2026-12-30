@@ -127,8 +127,9 @@ const SPRITE = [
     "..........####......####....",
 ];
 
-function pet() {
-    const SIZE = 320;
+// With no background, it needs one color for each theme of GitHub.
+function pet(theme, color) {
+    const SIZE = 256;
     const CELL = 8;
     const left = (SIZE - 28 * CELL) / 2;
     const top = (SIZE - 25 * CELL) / 2;
@@ -159,7 +160,7 @@ function pet() {
 
     // The particles of the cover gather here once, turn into null and leave it alone. Without
     // animations only the finished null is seen.
-    save("null", `
+    save(`null-${theme}`, `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" role="img" aria-labelledby="t">
   <title id="t">null, the pet of qode</title>
   <style>
@@ -173,9 +174,7 @@ function pet() {
     @keyframes e{0%,94%,100%{transform:none}96%,98%{transform:scaleY(.2)}}
     ${STILL}
   </style>
-  <defs><linearGradient id="b"><stop stop-color="#0A0E11"/><stop offset="1" stop-color="#1B1F22"/></linearGradient></defs>
-  <rect width="${SIZE}" height="${SIZE}" fill="url(#b)"/>
-  <g fill="${WHITE}">
+  <g fill="${color}">
     <g class="p">${cells.join("\n")}</g>
     <g class="a"><g class="f" shape-rendering="crispEdges"><path d="${body}"/><path class="e" d="${eyes}"/></g></g>
   </g>
@@ -214,7 +213,8 @@ function button(name, label, icon, order) {
 }
 
 banner();
-pet();
+pet("dark", WHITE);
+pet("light", "#1B1F22");
 [
     ["website", "Website", GLOBE],
     ["github", "GitHub", simpleIcon("github")],

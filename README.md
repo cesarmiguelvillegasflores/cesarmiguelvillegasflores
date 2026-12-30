@@ -16,7 +16,10 @@
 
 <br />
 
-<img src="./assets/null.svg" alt="null, the pet of qode" width="24%" align="left" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/null-light.svg" />
+  <img src="./assets/null-dark.svg" alt="null, the pet of qode" width="22%" align="left" />
+</picture>
 
 <h3>Founder of qode</h3>
 
