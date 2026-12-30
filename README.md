@@ -1,40 +1,26 @@
 <p align="center">
-  <img src="./github_banner.jpeg" alt="Banner de Cesar" width="100%" />
+  <img src="./github_banner.jpeg" alt="Cesar Villegas, Software Developer" width="100%" />
 </p>
 
-<h1 align="center">Hey, I'm Cesar!</h1>
+<h3 align="center">Hey, I'm Cesar!</h3>
 
 <p align="center">
-  <a href="mailto:cesarmiguelvillegasf@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-  <a href="https://github.com/cesarmiguelvillegasflores"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-
-- I am a Software Developer from [Peru](https://www.youtube.com/watch?v=1La4QzGeaaQ) 🇵🇪
-- Founder & Creator of [MonitorQ](https://monitor-q.vercel.app/) — Logistics & Transportation SaaS
-
----
-
-## Tech Stack
-<p>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  I am a Software Developer from <a href="https://www.youtube.com/watch?v=1La4QzGeaaQ">Peru</a>.<br />
+  Founder &amp; Creator of <a href="https://monitor-q.vercel.app/">MonitorQ</a>, a Logistics &amp; Transportation SaaS.
 </p>
-
-### Tools & BaaS
-<p>
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" />
-</p>
-
----
-
-## GitHub Stats
 
 <p align="center">
-  <a href="https://git.io/streak-stats"><img src="https://streak-stats.demolab.com/?user=cesarmiguelvillegasflores&theme=kanagawa-paper&hide_border=true&border_radius=11.1&short_numbers=true" alt="GitHub Streak" width="100%" /></a>
+  <a href="mailto:cesarmiguelvillegasf@gmail.com">cesarmiguelvillegasf@gmail.com</a>
+</p>
+
+<br />
+
+<p align="center">
+  <img src="./tech_stack.svg" alt="Tech stack: Java, Python, JavaScript, TypeScript, Node.js, Express, React, Next.js, Supabase, n8n" width="100%" />
+</p>
+
+<br />
+
+<p align="center">
+  <a href="https://git.io/streak-stats"><img src="https://streak-stats.demolab.com/?user=cesarmiguelvillegasflores&hide_border=true&border_radius=0&short_numbers=true&card_width=850&background=0,0A0E11,1B1F22&ring=F4F4F2&fire=F4F4F2&currStreakNum=F4F4F2&sideNums=F4F4F2&currStreakLabel=B4B6B8&sideLabels=B4B6B8&dates=8A8F94&stroke=2A3036" alt="GitHub Streak" width="100%" /></a>
 </p>
