@@ -6,7 +6,8 @@
 
 <p align="center">
   I am a Software Developer from <a href="https://www.youtube.com/watch?v=1La4QzGeaaQ">Peru</a>.<br />
-  Founder &amp; Creator of <a href="https://monitor-q.vercel.app/">MonitorQ</a>, a Logistics &amp; Transportation SaaS.
+  Founder of qode, a software development agency.<br />
+  Creator of <a href="https://monitor-q.vercel.app/">MonitorQ</a>, a Logistics &amp; Transportation SaaS.
 </p>
 
 <p align="center">
