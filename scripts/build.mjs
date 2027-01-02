@@ -13,9 +13,13 @@ const BOLD = font("700Bold");
 const REGULAR = font("400Regular");
 const MEDIUM = font("500Medium");
 
-const WHITE = "#F4F4F2";
-const GRAY = "#B4B6B8";
-const LINE = "#2A3036";
+// The colors of cesarmiguelvillegasflores.site, in its dark theme.
+const GROUND = "#1A2332";
+const SAND = "#E4D7C6";
+const LIGHT = "#F8F0E4";
+const GRAY = "#A5ACB9";
+const LINE = "#364258";
+const AURA = "#5D6677";
 
 const n = (value) => +value.toFixed(1);
 const outline = (face, text, x, y, size, letterSpacing = 0) =>
@@ -210,14 +214,13 @@ function banner() {
     ${STILL}
   </style>
   <defs>
-    <linearGradient id="b"><stop stop-color="#0A0E11"/><stop offset="1" stop-color="#1B1F22"/></linearGradient>
-    <radialGradient id="g"><stop stop-color="#2A2F33"/><stop offset="1" stop-color="#2A2F33" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g"><stop stop-color="${AURA}" stop-opacity=".7"/><stop offset="1" stop-color="${AURA}" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="url(#b)"/>
+  <rect width="${W}" height="${H}" fill="${GROUND}"/>
   <ellipse cx="${CENTER.x}" cy="${CENTER.y}" rx="380" ry="300" fill="url(#g)"/>
-  <g fill="${WHITE}">${drift.join("\n")}
+  <g fill="${SAND}">${drift.join("\n")}
   <g class="f"><g class="m">${particles.join("\n")}</g></g></g>
-  <path class="n" fill="${WHITE}" d="${outline(BOLD, "CESAR VILLEGAS", 72, 212, 84, -0.01)}"/>
+  <path class="n" fill="${SAND}" d="${outline(BOLD, "CESAR VILLEGAS", 72, 212, 84, -0.01)}"/>
   <path class="n s" fill="${GRAY}" d="${outline(REGULAR, "SOFTWARE DEVELOPER", 76, 264, 34)}"/>
 </svg>`);
 }
@@ -307,9 +310,9 @@ function pet(theme, color) {
 
 const simpleIcon = (name) => {
     const svg = readFileSync(here(`node_modules/simple-icons/icons/${name}.svg`), "utf8");
-    return `<path fill="${WHITE}" d="${svg.match(/ d="([^"]+)"/)[1]}"/>`;
+    return `<path fill="${SAND}" d="${svg.match(/ d="([^"]+)"/)[1]}"/>`;
 };
-const drawn = (d) => `<path fill="none" stroke="${WHITE}" stroke-width="2" d="${d}"/>`;
+const drawn = (d) => `<path fill="none" stroke="${SAND}" stroke-width="2" d="${d}"/>`;
 const GLOBE = drawn("M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM2 12h20M12 2c-6 6-6 14 0 20c6-6 6-14 0-20");
 const MAIL = drawn("M2 4h20v16H2zM2 5l10 8L22 5");
 const ARROW = drawn("M6 18L18 6M8 6h10v10");
@@ -327,18 +330,18 @@ function button(name, label, icon, order) {
     @keyframes l{0%{transform:translateX(-70px)}18%,100%{transform:translateX(${width + 10}px)}}
     ${STILL}
   </style>
-  <defs><linearGradient id="g"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <rect width="${width}" height="${H}" fill="#14191D"/>
+  <defs><linearGradient id="g"><stop stop-color="${LIGHT}" stop-opacity="0"/><stop offset=".5" stop-color="${LIGHT}" stop-opacity=".22"/><stop offset="1" stop-color="${LIGHT}" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${width}" height="${H}" fill="${GROUND}"/>
   <path class="l" transform="translate(-70)" fill="url(#g)" d="M16 0h44L44 40H0z"/>
   <rect x=".5" y=".5" width="${width - 1}" height="${H - 1}" fill="none" stroke="${LINE}"/>
   <g transform="translate(15 11.5) scale(.7083)">${icon}</g>
-  <path fill="${WHITE}" d="${outline(MEDIUM, label, text, 25.4, 15)}"/>
+  <path fill="${SAND}" d="${outline(MEDIUM, label, text, 25.4, 15)}"/>
 </svg>`);
 }
 
 banner();
-pet("dark", WHITE);
-pet("light", "#1B1F22");
+pet("dark", SAND);
+pet("light", GROUND);
 [
     ["website", "Website", GLOBE],
     ["github", "GitHub", simpleIcon("github")],

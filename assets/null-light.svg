@@ -11,7 +11,7 @@
 @keyframes e{0%,94%,100%{transform:none}96%,98%{transform:scaleY(.2)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<g fill="#1B1F22">
+<g fill="#1A2332">
 <g class="p"><circle cx="72" cy="36" r="3.7" style="--x:-54px;--y:-135px;animation-delay:0.4s"/>
 <circle cx="88" cy="36" r="5.2" style="--x:108px;--y:64px;animation-delay:0.3s"/>
 <circle cx="200" cy="36" r="5.3" style="--x:71px;--y:-48px;animation-delay:0.5s"/>
