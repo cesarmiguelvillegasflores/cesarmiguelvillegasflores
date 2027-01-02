@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://monitor-q.vercel.app/"><img src="./assets/button-monitorq.svg" alt="MonitorQ" height="36" /></a>
+  <a href="https://qodesoftware.site/monitorq/"><img src="./assets/button-monitorq.svg" alt="MonitorQ" height="36" /></a>
   <a href="mailto:cesarmiguelvillegasf@gmail.com"><img src="./assets/button-contact.svg" alt="Email me" height="36" /></a>
 </p>
 
