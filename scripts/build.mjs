@@ -194,7 +194,7 @@ function banner() {
 
     save("banner", `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
-  <title id="t">Cesar Villegas, Software Developer</title>
+  <title id="t">Cesar Villegas, desarrollador de software</title>
   <style>
     .d{animation:d 12s ease-in-out infinite alternate}
     .n{animation:n 1.1s cubic-bezier(.16,1,.3,1) backwards}
@@ -221,7 +221,7 @@ function banner() {
   <g fill="${SAND}">${drift.join("\n")}
   <g class="f"><g class="m">${particles.join("\n")}</g></g></g>
   <path class="n" fill="${SAND}" d="${outline(BOLD, "CESAR VILLEGAS", 72, 212, 84, -0.01)}"/>
-  <path class="n s" fill="${GRAY}" d="${outline(REGULAR, "SOFTWARE DEVELOPER", 76, 264, 34)}"/>
+  <path class="n s" fill="${GRAY}" d="${outline(REGULAR, "DESARROLLADOR DE SOFTWARE", 76, 264, 34)}"/>
 </svg>`);
 }
 
@@ -289,7 +289,7 @@ function pet(theme, color) {
     // animations only the finished null is seen.
     save(`null-${theme}`, `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" role="img" aria-labelledby="t">
-  <title id="t">null, the pet of qode</title>
+  <title id="t">null, la mascota de qode</title>
   <style>
     .p circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:p 1.5s cubic-bezier(.3,0,.1,1) backwards}
     .a{animation:a .5s 1.6s backwards}
@@ -343,11 +343,11 @@ banner();
 pet("dark", SAND);
 pet("light", GROUND);
 [
-    ["website", "Website", GLOBE],
+    ["website", "Sitio web", GLOBE],
     ["github", "GitHub", simpleIcon("github")],
     ["youtube", "YouTube", simpleIcon("youtube")],
     ["instagram", "Instagram", simpleIcon("instagram")],
     ["email", "Email", MAIL],
 ].forEach(([name, label, icon], order) => button(name, label, icon, order));
-button("monitorq", "MonitorQ", ARROW, 0);
-button("contact", "Email me", MAIL, 1);
+button("portfolio", "Mi sitio web", ARROW, 0);
+button("contact", "Email", MAIL, 1);
